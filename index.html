@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(function() {
+  try {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'light') {
+      document.documentElement.classList.add('light');
+    }
+  } catch (e) {}
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Özgül Kılınç — Customer Support & Training Manager</title>
+<meta name="description" content="I build customer experience operations that scale — and I'm bringing AI into the next stage of that work.">
+
+<meta property="og:title" content="Özgül Kılınç — Customer Support & Training Manager">
+<meta property="og:description" content="I build customer experience operations that scale — and I'm bringing AI into the next stage of that work.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ozgulkilinc.github.io/">
+<!-- Add og:image later: 1200x630 PNG matching dark theme -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Özgül Kılınç — Customer Support & Training Manager">
+<meta name="twitter:description" content="I build customer experience operations that scale — and I'm bringing AI into the next stage of that work.">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎧</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #020a18;
+    --bg-grad: linear-gradient(170deg, #020a18 0%, #041028 40%, #06142e 70%, #020a18 100%);
+    --surface: rgba(8,24,56,0.85);
+    --border: rgba(0,170,255,0.12);
+    --border-glow: rgba(0,170,255,0.3);
+    --text: #d0e0f0;
+    --text-bright: #e8f0ff;
+    --text-dim: #6888aa;
+    --neon: #00aaff;
+    --cyan: #00e5ff;
+    --green: #00ff88;
+    --amber: #ffaa00;
+    --red: #ff4466;
+    --purple: #aa66ff;
+  }
+
+  html.light {
+    --bg: #f4f8fc;
+    --bg-grad: linear-gradient(170deg, #f4f8fc 0%, #eaf1fa 40%, #e2edf9 70%, #f4f8fc 100%);
+    --surface: rgba(255,255,255,0.85);
+    --border: rgba(0,110,200,0.15);
+    --border-glow: rgba(0,110,200,0.35);
+    --text: #1c2e42;
+    --text-bright: #0a1826;
+    --text-dim: #5c7188;
+    --neon: #0077cc;
+    --cyan: #0090b0;
+    --green: #00a862;
+    --amber: #b06a00;
+    --red: #cc2244;
+    --purple: #7a3fd6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  /* Background layers */
+  .bg-fixed {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-grad);
+    z-index: -3;
+  }
+
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--neon) 1px, transparent 1px),
+      linear-gradient(90deg, var(--neon) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.03;
+    z-index: -2;
+  }
+
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.08;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .orb-1 {
+    width: 420px;
+    height: 420px;
+    background: var(--neon);
+    top: -100px;
+    left: -150px;
+    animation: orbit1 34s ease-in-out infinite;
+  }
+
+  .orb-2 {
+    width: 380px;
+    height: 380px;
+    background: var(--purple);
+    bottom: -120px;
+    right: -160px;
+    animation: orbit2 40s ease-in-out infinite;
+  }
+
+  .orb-3 {
+    width: 300px;
+    height: 300px;
+    background: var(--cyan);
+    top: 45%;
+    right: -180px;
+    animation: orbit3 28s ease-in-out infinite;
+  }
+
+  @keyframes orbit1 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(80px, 60px); }
+  }
+  @keyframes orbit2 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-70px, -50px); }
+  }
+  @keyframes orbit3 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-40px, 70px); }
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-name {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-bright);
+    letter-spacing: -0.01em;
+  }
+
+  .header-controls {
+    display: flex;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--border-glow);
+    background: rgba(0,170,255,0.06);
+  }
+
+  .icon-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Container */
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 80px 0 60px;
+  }
+
+  .hero-name {
+    font-size: clamp(36px, 6vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-bright);
+    line-height: 1.1;
+  }
+
+  .hero-role {
+    color: var(--neon);
+    font-weight: 600;
+    font-size: clamp(16px, 2.4vw, 19px);
+    margin-top: 12px;
+  }
+
+  .hero-line {
+    font-size: clamp(19px, 2.8vw, 24px);
+    color: var(--text);
+    margin-top: 28px;
+    max-width: 640px;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    margin-top: 36px;
+    padding: 14px 30px;
+    background: var(--neon);
+    color: #020a18;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 0 24px rgba(0,170,255,0.25);
+  }
+
+  html.light .cta-btn {
+    color: #ffffff;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 32px rgba(0,170,255,0.4);
+  }
+
+  /* Sections */
+  .sections {
+    padding-bottom: 100px;
+  }
+
+  .section {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+
+  .section:hover {
+    border-color: var(--border-glow);
+  }
+
+  .section-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text-bright);
+  }
+
+  .section-num {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border-glow);
+    color: var(--neon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .section-title {
+    flex: 1;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+
+  .toggle-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+    transition: transform 0.3s ease;
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  .section.collapsed .toggle-icon {
+    transform: rotate(0deg);
+  }
+
+  .section-body-wrap {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.35s ease;
+  }
+
+  .section.collapsed .section-body-wrap {
+    grid-template-rows: 0fr;
+  }
+
+  .section-body-inner {
+    overflow: hidden;
+  }
+
+  .section-body {
+    padding: 0 24px 24px 72px;
+    color: var(--text);
+    font-size: 15.5px;
+  }
+
+  .section-body p {
+    margin-bottom: 12px;
+  }
+
+  .section-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .section-body li {
+    position: relative;
+    padding-left: 20px;
+  }
+
+  .section-body li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+  }
+
+  .role-block {
+    margin-bottom: 18px;
+  }
+
+  .role-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .role-title {
+    font-weight: 700;
+    color: var(--text-bright);
+    font-size: 15.5px;
+  }
+
+  .role-meta {
+    color: var(--text-dim);
+    font-size: 13.5px;
+    margin-bottom: 6px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 13.5px;
+    color: var(--cyan);
+    background: rgba(0,170,255,0.04);
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .stat {
+    text-align: left;
+  }
+
+  .stat-num {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--green);
+    letter-spacing: -0.02em;
+  }
+
+  .stat-label {
+    color: var(--text-dim);
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .contact-links a {
+    color: var(--neon);
+    text-decoration: none;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+    font-weight: 500;
+  }
+
+  .contact-links a:hover {
+    color: var(--cyan);
+    text-shadow: 0 0 12px rgba(0,229,255,0.4);
+  }
+
+  a { color: var(--neon); text-decoration: none; }
+  a:hover { color: var(--cyan); }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 40px 20px 60px;
+    color: var(--text-dim);
+    font-size: 13px;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 56px 0 40px; }
+    .section-body { padding: 0 18px 20px 54px; }
+    .section-header { padding: 16px 18px; }
+    .section-num { width: 28px; height: 28px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-fixed"></div>
+<div class="bg-grid"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="header-name">Özgül Kılınç</div>
+    <div class="header-controls">
+      <button class="icon-btn" id="collapseToggle" title="Collapse all sections">
+        <svg id="collapseIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      </button>
+      <button class="icon-btn" id="themeToggle" title="Toggle light/dark theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <section class="hero">
+    <div class="hero-name">Özgül Kılınç</div>
+    <div class="hero-role">Customer Support & Training Manager · Building AI-Enabled Customer Experience</div>
+    <p class="hero-line">I build customer experience operations that scale — and I'm bringing AI into the next stage of that work.</p>
+    <a href="#contact" class="cta-btn">Hire me</a>
+  </section>
+
+  <div class="sections" id="sectionsContainer">
+
+    <div class="section" data-section>
+      <button class="section-header">
+        <span class="section-num">1</span>
+        <span class="section-title">About</span>
+        <span class="toggle-icon">−</span>
+      </button>
+      <div class="section-body-wrap">
+        <div class="section-body-inner">
+          <div class="section-body">
+            <p>With 8+ years driving customer experience and operational transformation across SaaS, mobile apps, and high-volume hospitality, I specialise in bridging data, process, and technology to solve business problems.</p>
+            <p>I'm currently completing an MSc in AI for Business at the National College of Ireland, actively integrating AI-enabled process improvement into how I approach operations and customer strategy. I'm now seeking a senior individual contributor or leadership role in Customer/Operations Strategy, Business Operations, or AI/ML Operations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" data-section>
+      <button class="section-header">
+        <span class="section-num">2</span>
+        <span class="section-title">Experience</span>
+        <span class="toggle-icon">−</span>
+      </button>
+      <div class="section-body-wrap">
+        <div class="section-body-inner">
+          <div class="section-body">
+            <div class="role-block">
+              <div class="role-title">Customer Support & Training Manager — Eclective Hospitality Group</div>
+              <div class="role-meta">December 2022 – Present · Dublin, Ireland</div>
+              <p>Supervise and support a team of 15+ in a fast-paced hospitality environment. Deliver structured training, onboarding, and coaching. Reduced escalations by 30% through internal audits and proactive coaching.</p>
+            </div>
+            <div class="role-block">
+              <div class="role-title">QA Specialist — Lojika Field Labs Ltd</div>
+              <div class="role-meta">July 2019 – November 2024 · Istanbul, Türkiye</div>
+              <p>Conducted manual testing of TAG's iOS and Android ride-sharing applications, logged and tracked bugs with development teams, and assisted in building automated test scenarios to support release readiness.</p>
+            </div>
+            <div class="role-block">
+              <div class="role-title">Customer Service Supervisor — TAG (Tek Araba Gidelim), Ride-Sharing App</div>
+              <div class="role-meta">May 2017 – July 2019</div>
+              <p>Managed customer support operations for a fast-growing ride-sharing startup, implemented Zendesk and feedback tools, and developed retention strategies based on user behaviour analysis.</p>
+            </div>
+            <div class="role-block">
+              <div class="role-title">Earlier roles</div>
+              <div class="role-meta">2010 – 2016</div>
+              <p>Customer Relationship Specialist at TBilgi Teknolojileri and Teleperformance Türkiye, Customer Representative at DHL, and Customer Relationship Agent at İlk Son Basın Yayın — building a foundation in customer-facing operations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" data-section>
+      <button class="section-header">
+        <span class="section-num">3</span>
+        <span class="section-title">Impact</span>
+        <span class="toggle-icon">−</span>
+      </button>
+      <div class="section-body-wrap">
+        <div class="section-body-inner">
+          <div class="section-body">
+            <div class="stat-row">
+              <div class="stat">
+                <div class="stat-num">30%</div>
+                <div class="stat-label">reduction in escalations through internal audits and coaching</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num">50%</div>
+                <div class="stat-label">reduction in service times from workflow redesign [inferred]</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num">20%</div>
+                <div class="stat-label">cut in ticket volume via CSAT-driven projects</div>
+              </div>
+            </div>
+            <ul>
+              <li>Redesigned operating models and performance frameworks, reducing service times by 50% and increasing gross profit by 4% [inferred]</li>
+              <li>Led QA strategy and test automation foundations for customer-facing digital products to improve release stability and user satisfaction</li>
+              <li>Translated CSAT insights and operational KPIs into actionable projects, cutting ticket volume by 20%</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" data-section>
+      <button class="section-header">
+        <span class="section-num">4</span>
+        <span class="section-title">Skills</span>
+        <span class="toggle-icon">−</span>
+      </button>
+      <div class="section-body-wrap">
+        <div class="section-body-inner">
+          <div class="section-body">
+            <div class="skill-tags">
+              <span class="skill-tag">Automation</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">Business Strategy</span>
+              <span class="skill-tag">QA & Test Automation</span>
+              <span class="skill-tag">CRM Systems (Zendesk, Jira, Trello)</span>
+              <span class="skill-tag">Team Leadership</span>
+              <span class="skill-tag">CSAT & KPI Analysis</span>
+              <span class="skill-tag">AI for Business</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" data-section id="contact">
+      <button class="section-header">
+        <span class="section-num">5</span>
+        <span class="section-title">Get in touch</span>
+        <span class="toggle-icon">−</span>
+      </button>
+      <div class="section-body-wrap">
+        <div class="section-body-inner">
+          <div class="section-body">
+            <p>I'm open to senior individual contributor or leadership roles in Customer/Operations Strategy, Business Operations, or AI/ML Operations.</p>
+            <div class="contact-links">
+              <a href="mailto:ozgullkilinc@gmail.com">ozgullkilinc@gmail.com</a>
+              <a href="tel:+353833254114">+353 83 325 4114</a>
+              <a href="https://www.linkedin.com/in/ozgul-kilinc" target="_blank" rel="noopener">linkedin.com/in/ozgul-kilinc</a>
+              <span style="color: var(--text-dim);">Dublin, Ireland</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  Özgül Kılınç · <span id="year"></span> · Built with the AI Badge
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Theme toggle
+  var htmlEl = document.documentElement;
+  var themeToggle = document.getElementById('themeToggle');
+  var sunIcon = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+  var moonIcon = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+  var themeIconSvg = document.getElementById('themeIcon');
+
+  function updateThemeIcon() {
+    if (htmlEl.classList.contains('light')) {
+      themeIconSvg.innerHTML = moonIcon;
+      themeToggle.title = 'Switch to dark mode';
+    } else {
+      themeIconSvg.innerHTML = sunIcon;
+      themeToggle.title = 'Switch to light mode';
+    }
+  }
+  updateThemeIcon();
+
+  themeToggle.addEventListener('click', function() {
+    htmlEl.classList.toggle('light');
+    try {
+      localStorage.setItem('theme', htmlEl.classList.contains('light') ? 'light' : 'dark');
+    } catch (e) {}
+    updateThemeIcon();
+  });
+
+  // Section collapse/expand
+  var sections = document.querySelectorAll('[data-section]');
+  sections.forEach(function(section) {
+    var header = section.querySelector('.section-header');
+    var icon = section.querySelector('.toggle-icon');
+    header.addEventListener('click', function() {
+      section.classList.toggle('collapsed');
+      icon.textContent = section.classList.contains('collapsed') ? '+' : '−';
+    });
+  });
+
+  // Global collapse/expand toggle
+  var collapseToggle = document.getElementById('collapseToggle');
+  var allCollapsed = false;
+  collapseToggle.addEventListener('click', function() {
+    allCollapsed = !allCollapsed;
+    sections.forEach(function(section) {
+      var icon = section.querySelector('.toggle-icon');
+      if (allCollapsed) {
+        section.classList.add('collapsed');
+        icon.textContent = '+';
+      } else {
+        section.classList.remove('collapsed');
+        icon.textContent = '−';
+      }
+    });
+    collapseToggle.title = allCollapsed ? 'Expand all sections' : 'Collapse all sections';
+  });
+</script>
+
+</body>
+</html>
